@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1795644302,
-    "tree_hash": "sha256:8b39cff70ed8575b9345fa7f13ed6b33214d671c82173be5f5a66e82014d3570"
+    "source_date_epoch": 1796090830,
+    "tree_hash": "sha256:769e9d9b60c1c265d86b0b9502579a46df1a3c9c790c6e0a2c9cf068f9affb67"
   },
   "probe": {
     "http_path": "/healthz",
@@ -31,8 +31,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:9e2888a70857701ba26caaaceb5b1721e3727732a419f69812a6916065351cc0",
-    "image_manifest_digest": "sha256:28c1e0786de4f0d58f9b8a6433a723c038feac7af45a687d9703ecb8d1804934",
-    "name": "docker.io/readystack/argocd:v3.6.3-CE-ubuntu24.04-r2"
+    "config_digest": "sha256:8bc7ab25bf5062b88d01235ebd28e0648f1f385f5643431673257c3b354941f9",
+    "image_manifest_digest": "sha256:1aeb0a4c2866a431af89f1fb7d953d22d6010baa8c9dca97a3acabd4b912ae62",
+    "name": "docker.io/readystack/argocd:v3.6.3-CE-ubuntu24.04-r3"
   }
 }
