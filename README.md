@@ -6,13 +6,13 @@
 
 # Argo CD: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/argocd:v3.6.3-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/argocd:v3.6.3-CE-ubuntu24.04-r4`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v3.6.3-CE-ubuntu24.04-r3](https://github.com/readystack-dev/argocd/releases/tag/v3.6.3-CE-ubuntu24.04-r3)
-- Image: [`docker.io/readystack/argocd:v3.6.3-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/argocd/tags), manifest digest `sha256:1aeb0a4c2866a431af89f1fb7d953d22d6010baa8c9dca97a3acabd4b912ae62`
+- Release: [v3.6.3-CE-ubuntu24.04-r4](https://github.com/readystack-dev/argocd/releases/tag/v3.6.3-CE-ubuntu24.04-r4)
+- Image: [`docker.io/readystack/argocd:v3.6.3-CE-ubuntu24.04-r4`](https://hub.docker.com/r/readystack/argocd/tags), manifest digest `sha256:e7644701d236ab9ffe303924cd1e134ccd226ae80072e09f11373a185993daef`
 - Product page: https://readystack.dev/products/argocd
 - Source and build recipe: https://readystack.dev/products/argocd/recipe
-- Build trail: https://readystack.dev/products/argocd/trail/v3.6.3-CE-ubuntu24.04-r3
+- Build trail: https://readystack.dev/products/argocd/trail/v3.6.3-CE-ubuntu24.04-r4
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=argocd
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/argoproj/argo-cd
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-01 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-03 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 123 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`999`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-01; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-03; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/argocd.
@@ -45,7 +45,7 @@ Argo CD is distributed under its upstream licence (Apache-2.0); the kit contains
 
 ## Download
 
-From the [v3.6.3-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/argocd/releases/tag/v3.6.3-CE-ubuntu24.04-r3): `ReadyStack-argocd-v3.6.3-CE-ubuntu24.04-r3.tar.gz` (675.8 MB), SHA-256 `0e5e0f08e8f502bf6ee38bf5cac9e5f636ed3c21f1fa572ca6affb8cefe7b033`.
+From the [v3.6.3-CE-ubuntu24.04-r4 release](https://github.com/readystack-dev/argocd/releases/tag/v3.6.3-CE-ubuntu24.04-r4): `ReadyStack-argocd-v3.6.3-CE-ubuntu24.04-r4.tar.gz` (673.1 MB), SHA-256 `f1d327172df916d4bfee5022edfd0f5dc86732f350c3a26872c6a8cea8b749ba`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-argocd-v3.6.3-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-argocd-v3.6.3-CE-ubuntu24.04-r3.rebuild.json
+  --bundle ReadyStack-argocd-v3.6.3-CE-ubuntu24.04-r4.rebuild.json.sigstore ReadyStack-argocd-v3.6.3-CE-ubuntu24.04-r4.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-argocd-v3.6.3-CE-ubuntu24.04-r3.tar.gz
-cd v3.6.3-CE-ubuntu24.04-r3
+tar -xpzf ReadyStack-argocd-v3.6.3-CE-ubuntu24.04-r4.tar.gz
+cd v3.6.3-CE-ubuntu24.04-r4
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-argocd-v3.6.3-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-argocd-v3.6.3-CE-ubuntu24.04-r4.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

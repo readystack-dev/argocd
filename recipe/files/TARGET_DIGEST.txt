@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:1aeb0a4c2866a431af89f1fb7d953d22d6010baa8c9dca97a3acabd4b912ae62
-config_digest=sha256:8bc7ab25bf5062b88d01235ebd28e0648f1f385f5643431673257c3b354941f9
-tag=readystack/argocd:v3.6.3-CE-ubuntu24.04-r3
+image_manifest_digest=sha256:e7644701d236ab9ffe303924cd1e134ccd226ae80072e09f11373a185993daef
+config_digest=sha256:8879eab94cb4ec6ed26f73fd980fede884380be74242e2db16696117148b7b0e
+tag=readystack/argocd:v3.6.3-CE-ubuntu24.04-r4
 probe_port=8080
 probe_path=/healthz
 probe_timeout=300

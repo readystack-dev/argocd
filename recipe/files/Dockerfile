@@ -20,10 +20,10 @@ WORKDIR /src
 COPY vendored/argocd-src/ .
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off
 # The ldflags upstream's Makefile stamps (argocd-all), with the values fixed to the v3.6.3 tag:
-# buildDate is the release's cut date (SOURCE_DATE_EPOCH 1796090830), not the wall clock.
+# buildDate is the release's cut date (SOURCE_DATE_EPOCH 1796271756), not the wall clock.
 RUN go build -trimpath -ldflags "-s -w \
       -X github.com/argoproj/argo-cd/v3/common.version=3.6.3 \
-      -X github.com/argoproj/argo-cd/v3/common.buildDate=2026-12-01T02:07:10Z \
+      -X github.com/argoproj/argo-cd/v3/common.buildDate=2026-12-03T04:22:36Z \
       -X github.com/argoproj/argo-cd/v3/common.gitCommit=b4accc482028fd529b3e4508ef9f28977b552b50 \
       -X github.com/argoproj/argo-cd/v3/common.gitTreeState=clean \
       -X github.com/argoproj/argo-cd/v3/common.gitTag=v3.6.3 \
@@ -157,7 +157,7 @@ RUN binfloor() { b=$1; shift; go version -m "$b" > /tmp/buildinfo || return 1; w
 RUN /out/k3s --version | tee /tmp/k3s.version && grep -q 'k3s version v1\.37\.2+k3s1 (f6973cb8)' /tmp/k3s.version && \
     ln -s k3s /out/kubectl && /out/kubectl version --client | grep -q 'v1\.37\.2+k3s1' && rm /out/kubectl
 
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
 ENV DEBIAN_FRONTEND=noninteractive
 # Reproducibility: /etc/shadow field 3 is days-since-epoch AT BUILD TIME, written by every RUN that adds a user: the
 # dpkg RUN below (redis-tools' postinst adds the redis user) and the argocd user's RUN. An image layer is the bytes its
@@ -167,7 +167,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # and G8's rebuild of the sale tar on 2026-11-12 differed in that one file (redis:!:20768 vs redis:!:20769), and r1's
 # layer carries its build day 20766 under a SOURCE_DATE_EPOCH of day 20761. ARG, never ENV: an ENV would persist into
 # the image config and change the digest.
-ARG SOURCE_DATE_EPOCH=1796090830
+ARG SOURCE_DATE_EPOCH=1796271756
 # Offline apt: dpkg-install the vendored closure (CVE upgrades + runtime packages) with no network.
 # A Pre-Depends is only met by a CONFIGURED package, so each pass installs one more level of the
 # python3.12-minimal -> python3-minimal -> python3 chain; --skip-same-version keeps a later pass from
@@ -250,7 +250,7 @@ ENTRYPOINT ["/usr/bin/supervisord","-c","/etc/supervisor/conf.d/argocd.conf"]
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.title="Argo CD"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/argocd"
-LABEL org.opencontainers.image.version="v3.6.3-CE-ubuntu24.04-r3"
+LABEL org.opencontainers.image.version="v3.6.3-CE-ubuntu24.04-r4"
 LABEL org.opencontainers.image.revision="b4accc482028fd529b3e4508ef9f28977b552b50"
 LABEL readystack.upstream.source="https://github.com/argoproj/argo-cd.git"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/argocd"
