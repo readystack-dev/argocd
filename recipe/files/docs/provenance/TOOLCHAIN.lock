@@ -33,7 +33,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1398,
+  "chain_id": 1496,
   "dep_bumps": [
     {
       "module": "github.com/go-git/go-git/v5",
@@ -156,9 +156,9 @@
     "module": "github.com/argoproj/argo-cd/v3",
     "ref": "v3.6.3",
     "repo": "https://github.com/argoproj/argo-cd.git",
-    "source_date_epoch": 1796271756,
+    "source_date_epoch": 1796702700,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v3.6.3-CE-ubuntu24.04-r4 was cut (2026-12-03T04:22:36Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit b4accc482028, dated 2026-11-24T15:58:12Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v3.6.3-CE-ubuntu24.04-r5 was cut (2026-12-08T04:05:00Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit b4accc482028, dated 2026-11-24T15:58:12Z (source.commit_epoch)."
   },
   "version": "v3.6.3"
 }
